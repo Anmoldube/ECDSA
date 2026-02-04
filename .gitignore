@@ -1,0 +1,39 @@
+# Build directories
+build/
+cmake-build-*/
+
+# Generated files
+protocol.pb.c
+protocol.pb.h
+*.pb.cc
+*.pb.h
+
+# Key files (sensitive!)
+*.key
+*.pem
+
+# Compiled binaries
+server
+client
+keygen
+*.exe
+
+# Object files
+*.o
+*.obj
+*.a
+*.lib
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Dependencies
+trezor-firmware/
+nanopb/
+
+# Logs
+*.log

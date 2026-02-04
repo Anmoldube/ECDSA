@@ -1,0 +1,26 @@
+# Nanopb options for protocol.proto
+# Use fixed-size arrays instead of callbacks for bytes fields
+
+# Authentication messages
+AuthInit.serial_id max_size:128
+AuthInit.signature max_size:64
+
+AuthChallenge.random_value max_size:32
+AuthChallenge.signature max_size:64
+
+AuthResponse.signature max_size:64
+
+# ECC Point
+ECCPoint.data max_size:33
+
+# Range Proof
+RangeProof.secret_commitment max_size:33
+RangeProof.c0 max_size:33
+RangeProof.c1 max_size:33
+RangeProof.c2 max_size:33
+RangeProof.c3 max_size:33
+RangeProof.c_low max_size:33
+RangeProof.c_high max_size:33
+
+# Verification Result
+VerificationResult.message max_size:256

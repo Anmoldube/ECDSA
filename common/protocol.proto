@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+// Message Type Enum
+enum MessageType {
+    AUTH_INIT = 0;
+    AUTH_CHALLENGE = 1;
+    AUTH_RESPONSE = 2;
+    RANGE_PROOF = 3;
+    VERIFICATION_RESULT = 4;
+}
+
+// Authentication Init (Step 1: Client → Server)
+message AuthInit {
+    bytes serial_id = 1;        // Client serial ID
+    bytes signature = 2;        // ECDSA signature of SHA256(serial_id)
+}
+
+// Authentication Challenge (Step 3: Server → Client)
+message AuthChallenge {
+    bytes random_value = 1;     // 32-byte random challenge
+    bytes signature = 2;        // ECDSA signature of random_value
+}
+
+// Authentication Response (Step 5: Client → Server)
+message AuthResponse {
+    bytes signature = 1;        // ECDSA signature of random_value
+}
+
+// ECC Point (compressed format)
+message ECCPoint {
+    bytes data = 1;             // Compressed point (33 bytes for secp256k1)
+}
+
+// Range Proof (Client → Server)
+message RangeProof {
+    bytes secret_commitment = 1;    // C = x·G + r·H (compressed point)
+    bytes c0 = 2;                   // C0 = (x0²)·G + r0·H
+    bytes c1 = 3;                   // C1 = (x1²)·G + r1·H
+    bytes c2 = 4;                   // C2 = (x2²)·G + r2·H
+    bytes c3 = 5;                   // C3 = (x3²)·G + r3·H
+    bytes c_low = 6;                // c_low = (x - a)·G + r·H
+    bytes c_high = 7;               // c_high = (b - x)·G - r·H
+    uint64 range_a = 8;             // Lower bound
+    uint64 range_b = 9;             // Upper bound
+    uint32 bit_length = 10;         // n (e.g., 32)
+}
+
+// Verification Result (Server → Client)
+message VerificationResult {
+    bool success = 1;
+    string message = 2;
+}
+
+// Wrapper message for all protocol messages
+message ProtocolMessage {
+    MessageType type = 1;
+    oneof payload {
+        AuthInit auth_init = 2;
+        AuthChallenge auth_challenge = 3;
+        AuthResponse auth_response = 4;
+        RangeProof range_proof = 5;
+        VerificationResult verification_result = 6;
+    }
+}
